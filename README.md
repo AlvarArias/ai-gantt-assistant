@@ -2,6 +2,12 @@
 
 A static single-page app that shows a project timeline next to an AI assistant. Ask about the project and the relevant deliverables are highlighted on the chart.
 
+![Gantt chart with the AI assistant highlighting a deliverable](docs/gantt.png)
+
+![Risk dashboard with KPIs and charts](docs/dashboard.png)
+
+*Screenshots use fictional demo data.*
+
 ## Features
 
 - Gantt chart with Day / Week / Month views, drag-to-scroll and a synced side panel
