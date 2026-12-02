@@ -1,5 +1,5 @@
 {
-  "name": "chat-diagram",
+  "name": "ai-gantt-assistant",
   "version": "1.0.0",
   "description": "Gantt chart + AI chat static site for Cloudflare Pages",
   "private": true,
@@ -11,7 +11,7 @@
     "test:watch": "vitest"
   },
   "keywords": [],
-  "author": "",
+  "author": "Alvar Arias",
   "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
