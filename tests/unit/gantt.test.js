@@ -78,30 +78,11 @@ describe('normalizeDate', () => {
   });
 
   it('falls back to native Date parsing for other formats (explicit UTC input)', () => {
-    // Using an explicit UTC timestamp avoids a real timezone bug in the fallback
-    // branch (see the dedicated test below) that would otherwise make this
-    // assertion flaky depending on the machine's local timezone.
     expect(gantt.normalizeDate('2025-01-06T00:00:00Z')).toBe('2025-01-06');
   });
 
-  it('BUG: native Date fallback can shift the date by one day in non-UTC timezones', () => {
-    // `new Date('January 6, 2025')` is parsed as LOCAL midnight, then
-    // `.toISOString()` converts to UTC. In any timezone ahead of UTC (e.g.
-    // Europe/Stockholm, UTC+1), local midnight Jan 6 is Jan 5 23:00 UTC, so
-    // normalizeDate silently returns the WRONG day ("2025-01-05" instead of
-    // "2025-01-06"). This only affects the last-resort fallback branch (inputs
-    // that aren't YYYY-MM-DD, M/D/YY, or DD-MM-YYYY) — real n8n/Sheets data
-    // uses those formats, so the practical blast radius is limited, but it is
-    // a genuine bug worth fixing (e.g. parse date-only strings as UTC).
-    const result = gantt.normalizeDate('January 6, 2025');
-    const localOffsetMinutes = new Date('2025-01-06T00:00:00').getTimezoneOffset();
-    if (localOffsetMinutes < 0) {
-      // Timezone ahead of UTC (e.g. UTC+1): expect the off-by-one-day bug.
-      expect(result).toBe('2025-01-05');
-    } else {
-      // Timezone at or behind UTC: no shift occurs.
-      expect(result).toBe('2025-01-06');
-    }
+  it('keeps the calendar day for text dates in any timezone', () => {
+    expect(gantt.normalizeDate('January 6, 2025')).toBe('2025-01-06');
   });
 
   it('returns null for an empty string', () => {
@@ -124,12 +105,8 @@ describe('normalizeDate', () => {
     expect(gantt.normalizeDate('garbage')).toBeNull();
   });
 
-  it('BUG: a non-numeric 3-part dash string with a 4-char last segment is misparsed instead of rejected', () => {
-    // The DD-MM-YYYY branch only checks `dashParts.length === 3 && dashParts[2].length === 4`
-    // without validating that the parts are numeric. "not-a-date" splits into
-    // ['not','a','date'] — 3 parts, last part has 4 chars — so it slips through
-    // and produces garbage ("date-0a-not") instead of returning null.
-    expect(gantt.normalizeDate('not-a-date')).toBe('date-0a-not');
+  it('rejects non-numeric strings that look like DD-MM-YYYY', () => {
+    expect(gantt.normalizeDate('not-a-date')).toBeNull();
   });
 });
 

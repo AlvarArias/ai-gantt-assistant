@@ -26,19 +26,22 @@ function normalizeDate(str) {
   }
 
   // DD-MM-YYYY with dashes (e.g. "01-06-2025")
-  const dashParts = str.split('-');
-  if (dashParts.length === 3 && dashParts[2].length === 4) {
-    const d = dashParts[0].padStart(2, '0');
-    const m = dashParts[1].padStart(2, '0');
-    const y = dashParts[2];
-    return `${y}-${m}-${d}`;
+  const dmy = str.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+  if (dmy) {
+    const [, d, m, y] = dmy;
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
   }
 
-  // Last resort: native Date parse
-  const parsed = new Date(str);
-  if (!isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10);
+  // ISO timestamps already carry the calendar date
+  const iso = str.match(/^(\d{4}-\d{2}-\d{2})T/);
+  if (iso) return iso[1];
 
-  return null;
+  // Last resort: native Date parse. It yields local time for text dates, so read
+  // the local parts (toISOString() would shift the day ahead of UTC).
+  const parsed = new Date(str);
+  if (isNaN(parsed.getTime())) return null;
+  const pad = n => String(n).padStart(2, '0');
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
 }
 
 // Frappe Gantt writes task names with innerHTML, so it only ever gets escaped copies.
