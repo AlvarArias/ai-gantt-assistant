@@ -288,8 +288,8 @@
 }
 
 /* Dim non-highlighted bars when highlights are active */
-#gantt-wrapper.has-highlights .bar-default        { opacity: 0.1;  }
-#gantt-wrapper.has-highlights .lp-row.bar-default { opacity: 0.15; }
+#gantt-wrapper.has-highlights .bar-default        { opacity: 0.35; }
+#gantt-wrapper.has-highlights .lp-row.bar-default { opacity: 0.45; }
 
 /* Highlighted bars appear animation */
 @keyframes highlight-appear {
