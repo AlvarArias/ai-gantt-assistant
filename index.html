@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Dashboard</title>
+
+  <!-- Frappe Gantt -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.css" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/gantt.css" />
+  <link rel="stylesheet" href="assets/css/chat.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <span class="app-logo">◈</span>
+    <h1>Project Dashboard</h1>
+  </header>
+
+  <main class="app-layout">
+
+    <!-- ── Gantt / Dashboard ──────────────────────────────────── -->
+    <section class="gantt-section">
+      <div class="section-header">
+        <div class="section-tabs">
+          <button class="btn-tab active" data-tab="gantt">Gantt</button>
+          <button class="btn-tab" data-tab="dashboard">Dashboard</button>
+        </div>
+        <div class="view-controls" id="gantt-view-controls">
+          <button class="btn-view" data-mode="Day">Day</button>
+          <button class="btn-view active" data-mode="Week">Week</button>
+          <button class="btn-view" data-mode="Month">Month</button>
+        </div>
+      </div>
+
+      <!-- Gantt view -->
+      <div id="gantt-view">
+        <div id="gantt-loading" class="status-state">Loading project data…</div>
+        <div id="gantt-error"   class="status-state error hidden"></div>
+        <div id="gantt-wrapper" class="hidden">
+          <div id="gantt-left-panel"></div>
+          <div id="gantt-container">
+            <svg id="gantt"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard view -->
+      <div id="dashboard-view" class="hidden">
+        <div id="db-empty" class="status-state">Type "dashboard screen" in the chat to load the risk dashboard.</div>
+        <div id="db-content" class="hidden"></div>
+      </div>
+
+    </section>
+
+    <!-- ── Chat ──────────────────────────────────────────────── -->
+    <aside class="chat-section">
+      <div class="chat-header">
+        <h2>AI Assistant</h2>
+        <span id="chat-status" class="chat-status">Ready</span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="message assistant">
+          <p>Hi! Ask me anything about the project timeline.</p>
+        </div>
+      </div>
+
+      <div class="chat-quick-actions">
+        <button class="btn-quick" data-cmd="dashboard screen">Dashboard</button>
+        <button class="btn-quick" data-cmd="show gantt">Gantt</button>
+      </div>
+
+      <div class="chat-input-area">
+        <textarea
+          id="chat-input"
+          placeholder="Ask about the project… (Enter to send)"
+          rows="2"
+        ></textarea>
+        <button id="chat-send" class="btn-send">Send</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Frappe Gantt -->
+  <script src="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Config (gitignored, see config.example.js) -->
+  <script src="assets/js/config.js"></script>
+  <!-- App logic -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/gantt.js"></script>
+  <script src="assets/js/chat.js"></script>
+
+</body>
+</html>
