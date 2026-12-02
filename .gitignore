@@ -1,0 +1,8 @@
+assets/js/config.js
+node_modules/
+coverage/
+.DS_Store
+.env*
+*.json
+!package.json
+!package-lock.json
